@@ -1,0 +1,195 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// ==========================================
+// 1. USER & ROLE MANAGEMENT
+// ==========================================
+enum Role {
+  SUPER_ADMIN
+  SUB_ADMIN
+  STAFF
+  VENDOR
+  USER
+}
+
+model User {
+  id            String    @id @default(uuid())
+  supabaseUid   String    @unique
+  email         String    @unique
+  firstName     String
+  lastName      String
+  phone         String?
+  role          Role      @default(USER)
+  permissions   String[]  // Array of specific permissions (e.g., 'content.edit', 'scanner.access')
+  avatarUrl     String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  tickets       Ticket[]
+  orders        Order[]
+  vendorProfile VendorProfile?
+  auditLogs     AuditLog[]
+}
+
+// ==========================================
+// 2. SETTINGS & CMS
+// ==========================================
+model SiteSetting {
+  id          String   @id @default(uuid())
+  key         String   @unique
+  value       String
+  description String?
+  updatedAt   DateTime @updatedAt
+}
+
+model CulturalStory {
+  id          String   @id @default(uuid())
+  title       String
+  category    String
+  shortDesc   String
+  fullStory   String
+  origin      String?
+  imageUrl    String?
+  videoUrl    String?
+  isActive    Boolean  @default(true)
+  displayOrder Int     @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model ProgrammeEvent {
+  id          String   @id @default(uuid())
+  title       String
+  description String?
+  date        DateTime
+  startTime   String?
+  endTime     String?
+  venue       String?
+  category    String
+  imageUrl    String?
+  status      String   @default("SCHEDULED")
+  displayOrder Int     @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model NewsArticle {
+  id          String   @id @default(uuid())
+  title       String
+  excerpt     String?
+  body        String
+  imageUrl    String?
+  author      String?
+  category    String
+  status      String   @default("DRAFT")
+  publishedAt DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Sponsor {
+  id          String   @id @default(uuid())
+  name        String
+  logoUrl     String
+  description String?
+  category    String
+  website     String?
+  displayOrder Int     @default(0)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model VisitorInformation {
+  id          String   @id @default(uuid())
+  category    String   // e.g., 'VENUE', 'TRANSPORT', 'FAQ'
+  title       String
+  content     String
+  isActive    Boolean  @default(true)
+  displayOrder Int     @default(0)
+}
+
+// ==========================================
+// 3. FESTIVAL COMMERCE & TICKETING
+// ==========================================
+model FestivalPass {
+  id          String   @id @default(uuid())
+  name        String
+  description String?
+  price       Decimal
+  currency    String   @default("NGN")
+  quantity    Int?
+  startDate   DateTime?
+  endDate     DateTime?
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  tickets     Ticket[]
+}
+
+model Ticket {
+  id            String   @id @default(uuid())
+  userId        String
+  festivalPassId String
+  orderId       String
+  qrCode        String   @unique
+  pin           String   @unique
+  status        String   @default("ACTIVE")
+  scannedAt     DateTime?
+  
+  user          User         @relation(fields: [userId], references: [id])
+  festivalPass  FestivalPass @relation(fields: [festivalPassId], references: [id])
+  order         Order        @relation(fields: [orderId], references: [id])
+}
+
+model Order {
+  id              String   @id @default(uuid())
+  userId          String
+  totalAmount     Decimal
+  currency        String
+  paymentProvider String
+  paymentRef      String   @unique
+  status          String   @default("PENDING")
+  createdAt       DateTime @default(now())
+
+  user            User     @relation(fields: [userId], references: [id])
+  tickets         Ticket[]
+}
+
+// ==========================================
+// 4. VENDOR
+// ==========================================
+model VendorProfile {
+  id          String   @id @default(uuid())
+  userId      String   @unique
+  businessName String
+  category    String
+  description String?
+  logoUrl     String?
+  status      String   @default("PENDING")
+  createdAt   DateTime @default(now())
+
+  user        User     @relation(fields: [userId], references: [id])
+}
+
+// ==========================================
+// 5. AUDIT & LOGGING
+// ==========================================
+model AuditLog {
+  id          String   @id @default(uuid())
+  userId      String?
+  action      String
+  target      String
+  details     Json?
+  createdAt   DateTime @default(now())
+
+  user        User?    @relation(fields: [userId], references: [id])
+}

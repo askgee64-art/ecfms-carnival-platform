@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ndi Igbo | Premium Redesign</title>
+    
+    <!-- High-End Editorial Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Manrope:wght@200;300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: "#050505",
+                        charcoal: "#0F0F0F",
+                        ivory: "#F9F6F0",
+                        champagne: "#E5D3B3",
+                        accent: "#C29B62"
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Manrope"', 'sans-serif'],
+                    },
+                    transitionTimingFunction: {
+                        'expo': 'cubic-bezier(0.16, 1, 0.3, 1)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #050505;
+            color: #F9F6F0;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Fluid Typography & Spacing */
+        .title-fluid { font-size: clamp(4rem, 12vw, 12rem); line-height: 0.9; letter-spacing: -0.02em; }
+        .subtitle-fluid { font-size: clamp(2rem, 5vw, 4rem); line-height: 1.1; }
+
+        /* Elegant Reveals */
+        .clip-text {
+            overflow: hidden;
+        }
+        .clip-text > span {
+            display: inline-block;
+            transform: translateY(100%);
+            opacity: 0;
+            transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.2s ease;
+        }
+        .clip-text.active > span {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1.2s ease, transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .fade-in.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Image Parallax & Scale */
+        .img-wrap {
+            overflow: hidden;
+        }
+        .img-wrap img {
+            transform: scale(1.15);
+            transition: transform 2s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: transform;
+        }
+        .img-wrap.active img {
+            transform: scale(1);
+        }
+
+        /* Premium Buttons */
+        .btn-editorial {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            font-size: 0.75rem;
+            font-weight: 500;
+            overflow: hidden;
+            border: 1px solid rgba(229, 211, 179, 0.3);
+            border-radius: 100px;
+            transition: border-color 0.5s ease;
+        }
+        .btn-editorial::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #E5D3B3;
+            transform: translateY(100%);
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: -1;
+            border-radius: 100px;
+        }
+        .btn-editorial:hover {
+            color: #050505;
+            border-color: #E5D3B3;
+        }
+        .btn-editorial:hover::before {
+            transform: translateY(0);
+        }
+
+        /* Custom Cursor styling (CSS only for preview) */
+        .magnetic-line {
+            width: 1px;
+            height: 80px;
+            background: linear-gradient(to bottom, transparent, #E5D3B3, transparent);
+            animation: pulse-line 3s infinite ease-in-out;
+        }
+        @keyframes pulse-line {
+            0%, 100% { transform: scaleY(1); opacity: 0.5; }
+            50% { transform: scaleY(1.5); opacity: 1; }
+        }
+
+        /* Minimal Navigation */
+        .nav-link {
+            position: relative;
+            padding-bottom: 4px;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 100%; height: 1px;
+            background: currentColor;
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .nav-link:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Minimal, High-End Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 p-6 md:p-10 mix-blend-difference text-ivory flex justify-between items-center">
+        <div class="font-serif text-xl tracking-widest font-medium">N.I.</div>
+        <div class="hidden md:flex gap-10 text-[10px] font-sans uppercase tracking-[0.2em] font-medium">
+            <a href="#" class="nav-link">Exhibition</a>
+            <a href="#" class="nav-link">Carnival 2026</a>
+            <a href="#" class="nav-link">Tickets</a>
+        </div>
+        <button class="text-[10px] font-sans uppercase tracking-[0.2em] border border-ivory/30 px-6 py-3 rounded-full hover:bg-ivory hover:text-obsidian transition-colors duration-500">
+            Menu
+        </button>
+    </nav>
+
+    <!-- Cinematic Hero -->
+    <section class="relative h-screen w-full flex flex-col justify-end pb-20 px-6 md:px-16 overflow-hidden">
+        <!-- Background Video with subtle elegant treatment -->
+        <div class="absolute inset-0 z-0">
+            <video autoplay loop muted playsinline class="w-full h-full object-cover scale-105 filter brightness-[0.6] contrast-[1.1] saturate-[0.8]">
+                <source src="https://cdn.pixabay.com/video/2020/05/25/40140-424844336_large.mp4" type="video/mp4" />
+            </video>
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 w-full flex flex-col md:flex-row md:items-end justify-between gap-10">
+            <div class="max-w-4xl">
+                <p class="clip-text font-sans text-accent text-xs md:text-sm uppercase tracking-[0.3em] mb-6">
+                    <span style="transition-delay: 0.1s;">The Global Gathering &bull; December 2026</span>
+                </p>
+                <h1 class="clip-text title-fluid font-serif font-medium text-ivory mb-4">
+                    <span style="transition-delay: 0.3s;">Ndi Igbo</span>
+                </h1>
+                <p class="clip-text font-sans text-ivory/70 text-lg md:text-2xl font-light max-w-xl">
+                    <span style="transition-delay: 0.5s;">An immersive digital ecosystem and cultural archive preserving the legacy of a civilization.</span>
+                </p>
+            </div>
+
+            <!-- Inline Elegant Countdown -->
+            <div class="fade-in flex gap-8 pb-4" style="transition-delay: 0.8s;">
+                <div class="flex flex-col">
+                    <span class="font-serif text-4xl text-ivory">854</span>
+                    <span class="font-sans text-[9px] uppercase tracking-[0.2em] text-ivory/50 mt-2">Days</span>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-serif text-4xl text-ivory">12</span>
+                    <span class="font-sans text-[9px] uppercase tracking-[0.2em] text-ivory/50 mt-2">Hours</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Editorial Story Section -->
+    <section class="py-32 md:py-48 px-6 md:px-16 bg-obsidian">
+        <div class="flex flex-col lg:flex-row justify-between gap-20">
+            
+            <div class="lg:w-5/12 fade-in">
+                <h2 class="subtitle-fluid font-serif text-ivory mb-10">
+                    Rooted in <br><i class="text-accent font-light">Antiquity</i>.
+                </h2>
+                <div class="font-sans text-ivory/60 font-light text-lg md:text-xl leading-relaxed space-y-6 max-w-lg">
+                    <p>
+                        The history of the Igbo people stretches back millennia, woven into the very earth of southeastern Nigeria. We are a people defined by profound resilience, enterprise, and an unbreakable bond to our ancestors.
+                    </p>
+                    <p>
+                        From the masterful bronze casters of Igbo-Ukwu to the thriving global diaspora, our story is one of continuous evolution while holding fiercely to our core identity.
+                    </p>
+                </div>
+                
+                <div class="mt-16">
+                    <a href="#" class="btn-editorial">
+                        Explore the Archive <span class="text-lg leading-none">&rarr;</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="lg:w-6/12 relative">
+                <!-- Staggered Layout for Museum Feel -->
+                <div class="img-wrap aspect-[3/4] w-full md:w-3/4 ml-auto rounded-sm">
+                    <img src="/images/explore-hero.jpg" alt="Igbo Artifact" class="w-full h-full object-cover filter grayscale-[30%] sepia-[10%]" />
+                </div>
+                <!-- Floating caption -->
+                <div class="absolute bottom-10 -left-10 md:left-10 bg-charcoal/90 backdrop-blur-md border border-ivory/10 p-6 md:p-8 max-w-xs fade-in" style="transition-delay: 0.4s;">
+                    <span class="block font-sans text-[10px] text-accent uppercase tracking-widest mb-2">Artifact 01</span>
+                    <h3 class="font-serif text-xl text-ivory mb-2">The Igbo-Ukwu Bronzes</h3>
+                    <p class="font-sans text-sm text-ivory/60 font-light">Dating back to the 9th century, showcasing metallurgical supremacy.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Full-bleed Parallax Break -->
+    <section class="relative h-[80vh] w-full overflow-hidden flex items-center justify-center">
+        <div class="img-wrap absolute inset-0 w-full h-full">
+            <img src="/images/dancers.jpg" alt="Culture" class="w-full h-full object-cover filter brightness-[0.4] saturate-[0.8]" />
+        </div>
+        <div class="relative z-10 text-center fade-in">
+            <div class="magnetic-line mx-auto mb-8"></div>
+            <h2 class="font-serif text-5xl md:text-7xl text-ivory max-w-4xl mx-auto leading-tight">
+                "Proverbs are the palm oil with which words are eaten."
+            </h2>
+            <p class="mt-8 font-sans text-sm text-accent uppercase tracking-[0.3em]">Igbo Wisdom</p>
+        </div>
+    </section>
+
+    <script>
+        // Intersection Observer for elegant scroll reveals
+        document.addEventListener("DOMContentLoaded", () => {
+            // Trigger initial hero animations
+            setTimeout(() => {
+                document.querySelectorAll('.clip-text').forEach(el => el.classList.add('active'));
+            }, 100);
+
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: "0px 0px -100px 0px"
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-in, .img-wrap').forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+"use client";
+const heroEnuguImg = '/images/hero_enugu_hills_1785074518044.jpg';
+const masqueradeImg = '/images/igbo_masquerade_royal_1785074531047.jpg';
+const danceImg = '/images/igbo_festival_dance_1785074543709.jpg';
+const cuisineImg = '/images/igbo_cuisine_crafts_1785074558205.jpg';
+
+export interface HeroSlide {
+  id: string;
+  title: string;
+  igboTitle: string;
+  subtitle: string;
+  category: string;
+  imageUrl: string;
+  location: string;
+}
+
+export const HERO_SLIDES: HeroSlide[] = [
+  {
+    id: 'slide-1',
+    title: 'Rolling Hills of Coal City',
+    igboTitle: 'Ugwu Udi Na Enugwu',
+    subtitle: 'The emerald mist-shrouded valleys of Enugu where Coal City royalty welcomes the world.',
+    category: 'Heritage Landscape',
+    imageUrl: heroEnuguImg,
+    location: 'Enugu State, Nigeria',
+  },
+  {
+    id: 'slide-2',
+    title: 'Sacred Ijele Masquerade',
+    igboTitle: 'Ijele Ukwu — King of Spirits',
+    subtitle: 'The 12-foot tall living cosmic monolith adorned with woven mirrors, silks, and ancient symbols.',
+    category: 'Masquerade Royalty',
+    imageUrl: masqueradeImg,
+    location: 'Michael Okpara Square, Enugu',
+  },
+  {
+    id: 'slide-3',
+    title: 'Atilogwu Acrobatic Dancers',
+    igboTitle: 'Egwu Atilogwu Na Ekwe',
+    subtitle: 'Gravity-defying leaps and rapid rhythmic footwork synced to the bamboo Oja flute call.',
+    category: 'Acrobatic Dance',
+    imageUrl: danceImg,
+    location: 'Enugu Cultural Arena',
+  },
+  {
+    id: 'slide-4',
+    title: 'Feast of Abacha & Nkwobi',
+    igboTitle: 'Iri Ji Na Nkwobi Omenala',
+    subtitle: 'Shredded cassava salad, spiced cow foot delicacies, and freshly tapped morning palm wine.',
+    category: 'Gastronomy',
+    imageUrl: cuisineImg,
+    location: 'Polo Park Event Pavilion',
+  },
+  {
+    id: 'slide-5',
+    title: 'Sacred Ekpe & Okoroshi Spirits',
+    igboTitle: 'Mmanwu Ekpe Na Agaba',
+    subtitle: 'Ancient masquerade societies enforcing peace, justice, and ancestral cosmic blessing.',
+    category: 'Sacred Societies',
+    imageUrl: 'https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1920&q=80',
+    location: 'Afikpo & Arochukwu Sacred Grounds',
+  },
+  {
+    id: 'slide-6',
+    title: 'Ogene Master Drummers',
+    igboTitle: 'Symphonic Ogene Iron Gongs',
+    subtitle: 'Resonant polyrhythms produced by forged twin iron gongs vibrating across Coal City.',
+    category: 'Indigenous Percussion',
+    imageUrl: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1920&q=80',
+    location: 'Awka Smithing Guilds & Enugu',
+  },
+  {
+    id: 'slide-7',
+    title: 'Council of Traditional Rulers',
+    igboTitle: 'Nze na Ozo Royal Assembly',
+    subtitle: 'Paramount monarchs in coral beads, elephant tusk horns, and regal red caps pouring libations.',
+    category: 'Royal Nobility',
+    imageUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1920&q=80',
+    location: 'State House Banquet Hall, Enugu',
+  },
+  {
+    id: 'slide-8',
+    title: 'Akwete Hand-Woven Textile Looms',
+    igboTitle: 'Akwete Ndoki Master Weavers',
+    subtitle: 'Intricate royal double-sided silk and cotton weaves crafted by legendary Igbo women weavers.',
+    category: 'Indigenous Fashion',
+    imageUrl: 'https://images.unsplash.com/photo-1606744888344-493238951221?auto=format&fit=crop&w=1920&q=80',
+    location: 'Ndoki Heritage Center, Ukwa',
+  },
+  {
+    id: 'slide-9',
+    title: 'Ancient Uli Body Canvas Mural Art',
+    igboTitle: 'Mma Uli Na Omenala',
+    subtitle: 'Minimalist geometric body painting created with natural bamboo stylus and indigo botanical dyes.',
+    category: 'Body Artistry',
+    imageUrl: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=1920&q=80',
+    location: 'Nsukka Art School & Ojoto',
+  },
+  {
+    id: 'slide-10',
+    title: 'Traditional Wine Carrying Wedding',
+    igboTitle: 'Igba Nkwu Nwanyi Royalty',
+    subtitle: 'The bride searching through the festive crowd to hand the cup of palm wine to her groom.',
+    category: 'Cultural Matrimony',
+    imageUrl: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1920&q=80',
+    location: 'Owerri & Onitsha Palaces',
+  },
+  {
+    id: 'slide-11',
+    title: 'Ogbunike Sacred Caves & Waterfall',
+    igboTitle: 'Ogba Ogbunike UNESCO Shrine',
+    subtitle: 'Ancient natural limestone labyrinth and subterranean streams revered for centuries.',
+    category: 'Sacred Heritage',
+    imageUrl: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80',
+    location: 'Ogbunike, Anambra State',
+  },
+  {
+    id: 'slide-12',
+    title: 'Oja Bamboo Flute Virtuoso',
+    igboTitle: 'Oja Speeches & Flute Whispers',
+    subtitle: 'The acoustic wind instrument that speaks in tonal human dialect to praise warriors and spirits.',
+    category: 'Acoustic Flute',
+    imageUrl: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1920&q=80',
+    location: 'Nri & Enugu Arts Pavilion',
+  },
+  {
+    id: 'slide-13',
+    title: 'Ahiajoku Yam Harvest Consecration',
+    igboTitle: 'Ji Ohuru Thanksgiving',
+    subtitle: 'Roasting the king of crops on sacred charcoal logs served with fresh red palm oil and spices.',
+    category: 'Agrarian Ritual',
+    imageUrl: cuisineImg,
+    location: 'Umuahia & Enugu Cultural Gardens',
+  },
+  {
+    id: 'slide-14',
+    title: 'Highlife Guitar Gala Night',
+    igboTitle: 'Egwu Highlife Coal City',
+    subtitle: 'Golden age Highlife grooves blending brass trumpets, electric guitars, and sweet Igbo lyrics.',
+    category: 'Musical Heritage',
+    imageUrl: 'https://images.unsplash.com/photo-1465847899084-d164df4dedc6?auto=format&fit=crop&w=1920&q=80',
+    location: 'Hotel Presidential, Enugu',
+  },
+  {
+    id: 'slide-15',
+    title: 'Ikenga Ancestral Wood Sculpture',
+    igboTitle: 'Ikenga — Symbol of Right Hand Mastery',
+    subtitle: 'Hand-carved hardwood deity symbolizing individual achievement, strength, and divine destiny.',
+    category: 'Bronze & Carvings',
+    imageUrl: 'https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=1920&q=80',
+    location: 'Igbo Ukwu Bronze Museum',
+  },
+  {
+    id: 'slide-16',
+    title: 'Royal Palm Wine Harvest',
+    igboTitle: 'Mmayi Nkwu From Royal Palms',
+    subtitle: 'Master tappers harvesting sweet frothing palm nectar high in the canopy at dawn.',
+    category: 'Indigenous Nectar',
+    imageUrl: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1920&q=80',
+    location: 'Nsukka & Mbaise Palm Groves',
+  },
+  {
+    id: 'slide-17',
+    title: 'Isiagu Lion-Head Velvet Brocade',
+    igboTitle: 'Isiagu Regalia of Chieftaincy',
+    subtitle: 'The famous lion-head embroidered velvet fabric worn by Chiefs and titleholders.',
+    category: 'Royal Garments',
+    imageUrl: masqueradeImg,
+    location: 'Enugu Festival Parade Route',
+  },
+  {
+    id: 'slide-18',
+    title: 'Panoramic Sunset Over Udi Escarpment',
+    igboTitle: 'Anwu Tiri Na Ugwu Udi',
+    subtitle: 'Golden hour rays bathing the red earth roads and lush pine canopy surrounding Enugu.',
+    category: 'Scenic Topography',
+    imageUrl: heroEnuguImg,
+    location: 'Udi Plateau, Enugu',
+  },
+  {
+    id: 'slide-19',
+    title: 'Global Diaspora Parade of Nations',
+    igboTitle: 'Umunna Ndi Igbo Na Mba Uwa',
+    subtitle: 'Delegations from USA, UK, Brazil, Jamaica, Canada, and South Africa flying Igbo banners.',
+    category: 'Diaspora Unity',
+    imageUrl: danceImg,
+    location: 'Okpara Square Parade Grounds',
+  },
+  {
+    id: 'slide-20',
+    title: 'Fireside Tales & Youth Storytelling Tree',
+    igboTitle: 'Akuko Egwu Na Onwa Midnight Tales',
+    subtitle: 'Elders passing down moral folk fables under moonlight to the next generation of leaders.',
+    category: 'Oral Tradition',
+    imageUrl: 'https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=1920&q=80',
+    location: 'Enugu Amphitheatre',
+  },
+];

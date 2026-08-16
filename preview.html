@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ndi Igbo | Interactive Timeline & AI Studio UI</title>
+    
+    <!-- Fonts matching AI Studio -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome (Replacing Emojis) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        theme: { gold: "#E8B923", dark: "#050505", card: "#111111" }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background: #050505; color: white; overflow-x: hidden; }
+
+        /* Slideshow Animation */
+        .slideshow-container { position: relative; width: 100%; height: 100vh; overflow: hidden; }
+        .slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.5s ease-in-out; }
+        .slide.active { opacity: 1; z-index: 1; }
+        .slide img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.5); transform: scale(1.05); transition: transform 6s ease-in-out; }
+        .slide.active img { transform: scale(1); }
+
+        /* Dotted Vertical Timeline */
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            border-left: 2px dotted #E8B923;
+            transform: translateX(-50%);
+            z-index: 0;
+        }
+
+        .timeline-node {
+            width: 20px;
+            height: 20px;
+            background: #E8B923;
+            border: 4px solid #050505;
+            border-radius: 50%;
+            position: absolute;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+        }
+
+        /* Pop-out Animation from Center */
+        .pop-left {
+            opacity: 0;
+            transform: translateX(100px) scale(0.5);
+            transform-origin: right center;
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .pop-right {
+            opacity: 0;
+            transform: translateX(-100px) scale(0.5);
+            transform-origin: left center;
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .pop-left.in-view, .pop-right.in-view {
+            opacity: 1;
+            transform: translateX(0) scale(1);
+        }
+
+        /* Thick AI Studio Borders */
+        .ai-border {
+            border: 2px solid rgba(232, 185, 35, 0.3);
+            border-radius: 16px;
+            background: rgba(17, 17, 17, 0.8);
+            backdrop-filter: blur(10px);
+        }
+        .ai-border:hover { border-color: rgba(232, 185, 35, 1); }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- HERO SLIDESHOW -->
+    <div class="slideshow-container">
+        <div class="slide active">
+            <img src="https://images.unsplash.com/photo-1542400787-8ea312301c34?q=80&w=2000&auto=format" alt="Hills">
+        </div>
+        <div class="slide">
+            <img src="https://images.unsplash.com/photo-1606041011872-59659ceb7eba?q=80&w=2000&auto=format" alt="Culture">
+        </div>
+        
+        <div class="absolute inset-0 z-10 flex flex-col justify-center items-center text-center px-6">
+            <div class="border border-theme-gold/50 px-6 py-2 rounded-full mb-6 bg-black/50 backdrop-blur">
+                <i class="fa-solid fa-globe text-theme-gold mr-2"></i>
+                <span class="text-xs font-bold uppercase tracking-widest text-theme-gold">Global Gathering 2026</span>
+            </div>
+            <h1 class="font-serif text-6xl md:text-8xl font-black text-white mb-6 tracking-tight">
+                NDI IGBO<br>WORLDWIDE
+            </h1>
+            <p class="font-sans text-xl text-white/80 max-w-2xl font-light">
+                The AI Studio UI is back. Real images, beautiful transitions, and a solid backend.
+            </p>
+        </div>
+    </div>
+
+    <!-- EXPLORE OUR STORY (DOTTED TIMELINE) -->
+    <section class="py-32 bg-[#050505] relative px-6 overflow-hidden">
+        <div class="text-center mb-24 relative z-20">
+            <h2 class="font-serif text-5xl font-bold text-white mb-4">Explore Our Story</h2>
+            <p class="text-white/60 font-sans text-lg">Watch history emerge from the timeline.</p>
+        </div>
+
+        <div class="max-w-6xl mx-auto relative">
+            <!-- Center Dotted Line -->
+            <div class="timeline-line"></div>
+
+            <!-- Milestone 1 -->
+            <div class="relative flex items-center justify-between w-full mb-32">
+                <div class="timeline-node" style="top: 50%;"></div>
+                
+                <div class="w-5/12 pr-12 text-right pop-left">
+                    <h3 class="font-serif text-3xl font-bold text-theme-gold mb-4">Antiquity & Origins</h3>
+                    <p class="text-white/70 font-sans leading-relaxed">
+                        The deep roots of Igbo civilization are anchored by archaeological marvels like Igbo-Ukwu. These discoveries reveal a highly sophisticated bronze-casting society.
+                    </p>
+                </div>
+                
+                <div class="w-5/12 pl-12 pop-right">
+                    <div class="ai-border overflow-hidden aspect-[4/3] group">
+                        <img src="https://images.unsplash.com/photo-1614088921852-530960ea5121?auto=format" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Milestone 2 -->
+            <div class="relative flex items-center justify-between w-full mb-32 flex-row-reverse">
+                <div class="timeline-node" style="top: 50%;"></div>
+                
+                <div class="w-5/12 pl-12 text-left pop-right">
+                    <h3 class="font-serif text-3xl font-bold text-theme-gold mb-4">Governance & Spirit</h3>
+                    <p class="text-white/70 font-sans leading-relaxed">
+                        Igbo society was organized into democratic communities bound by shared language, kinship, and the sacred Ofo staff. Governance was decentralized and rooted in consensus.
+                    </p>
+                </div>
+                
+                <div class="w-5/12 pr-12 pop-left">
+                    <div class="ai-border overflow-hidden aspect-[4/3] group">
+                        <img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- NNEKA AI PREVIEW (With FontAwesome) -->
+    <section class="py-24 bg-[#0A0A0A] border-t border-theme-gold/20">
+        <div class="max-w-3xl mx-auto px-6">
+            <div class="ai-border p-8 bg-[#111] flex flex-col items-center text-center">
+                <div class="w-16 h-16 rounded-full bg-theme-gold flex items-center justify-center mb-6 shadow-[0_0_20px_rgba(232,185,35,0.5)]">
+                    <i class="fa-solid fa-robot text-black text-2xl"></i>
+                </div>
+                <h3 class="font-serif text-3xl font-bold text-white mb-2">Nneka AI Assistant</h3>
+                <p class="text-white/60 mb-8 font-sans">I replaced the emojis with professional FontAwesome icons as requested!</p>
+                
+                <div class="flex flex-wrap justify-center gap-3">
+                    <button class="bg-[#1A1A1A] border border-theme-gold/30 hover:border-theme-gold px-4 py-2 rounded-full text-xs font-bold text-theme-gold transition-colors">
+                        <i class="fa-solid fa-calendar-days mr-2"></i> 10-Day Carnival Schedule
+                    </button>
+                    <button class="bg-[#1A1A1A] border border-theme-gold/30 hover:border-theme-gold px-4 py-2 rounded-full text-xs font-bold text-theme-gold transition-colors">
+                        <i class="fa-solid fa-masks-theater mr-2"></i> Tell Me About Ijele
+                    </button>
+                    <button class="bg-[#1A1A1A] border border-theme-gold/30 hover:border-theme-gold px-4 py-2 rounded-full text-xs font-bold text-theme-gold transition-colors">
+                        <i class="fa-solid fa-bowl-food mr-2"></i> What Foods Will Be Served?
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Hero Slideshow Logic
+        const slides = document.querySelectorAll('.slide');
+        let currentSlide = 0;
+        setInterval(() => {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }, 5000);
+
+        // Timeline Pop-out Observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in-view');
+                }
+            });
+        }, { threshold: 0.2 });
+
+        document.querySelectorAll('.pop-left, .pop-right').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
